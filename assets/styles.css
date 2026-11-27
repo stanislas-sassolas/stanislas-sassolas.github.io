@@ -52,5 +52,6 @@
 /* Project thumbnail, key figures and links. */
 .project-thumb{display:block;margin-top:var(--s-5);border:1px solid var(--line);border-radius:8px;overflow:hidden;line-height:0}
 .project-thumb img{width:100%;height:auto}
+#peru .project-thumb{max-width:440px}[data-theme="dark"] #peru .project-thumb img{filter:brightness(.7) contrast(.95);transition:filter .2s}[data-theme="dark"] #peru .project-thumb:hover img{filter:none}
 .key-figures{list-style:none;margin:var(--s-4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-5);font-size:14px;color:var(--muted)}
 .project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5)}
