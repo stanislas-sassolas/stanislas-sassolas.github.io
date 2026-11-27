@@ -4,6 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const root = document.documentElement;
   const english = Object.fromEntries([...document.querySelectorAll('[data-i]')].map(el => [el.dataset.i, el.innerHTML]));
+  const englishAlt = Object.fromEntries([...document.querySelectorAll('[data-i-alt]')].map(el => [el.dataset.iAlt, el.alt]));
   const store = {
     get(key) { try { return localStorage.getItem(key); } catch { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch { /* Optional preferences. */ } }
@@ -52,6 +53,10 @@
     const dictionary = next === 'es' ? spanish : english;
     document.querySelectorAll('[data-i]').forEach(el => {
       if (dictionary[el.dataset.i] !== undefined) el.innerHTML = dictionary[el.dataset.i];
+    });
+    document.querySelectorAll('[data-i-alt]').forEach(el => {
+      const alt = (next === 'es' ? spanish : englishAlt)[el.dataset.iAlt];
+      if (alt !== undefined) el.alt = alt;
     });
     root.lang = next;
     document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === next)));
